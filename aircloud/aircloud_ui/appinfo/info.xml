@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<info xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://apps.nextcloud.com/schema/apps/info.xsd">
+  <id>aircloud_ui</id>
+  <name>AirCloud</name>
+  <summary>Оформление домашнего облака</summary>
+  <description>Тема файлового менеджера и кнопка выбора файлов в пустом хранилище.</description>
+  <version>1.0.0</version>
+  <licence>agpl</licence>
+  <author>AirCloud</author>
+  <namespace>AirCloudUI</namespace>
+  <category>customization</category>
+  <dependencies><nextcloud min-version="35" max-version="35" /></dependencies>
+</info>

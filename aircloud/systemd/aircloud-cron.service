@@ -1,0 +1,14 @@
+[Unit]
+Description=Nextcloud background jobs
+Requires=aircloud-vault.service
+After=aircloud-vault.service postgresql.service redis-server.service
+
+[Service]
+Type=oneshot
+User=cloud
+Group=cloud
+WorkingDirectory=/opt/nextcloud
+ExecStartPre=/usr/bin/mountpoint -q /mnt/cloud
+ExecStart=/usr/bin/php8.5 -d apc.enable_cli=1 -d memory_limit=768M -f cron.php
+UMask=0077
+TimeoutStartSec=1h
