@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Быстрые команды</title>
+  <link rel="stylesheet" href="commands.css">
+  <script src="../base1/cockpit.js"></script>
+  <script src="commands.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="brand">AirServer <span>/</span> demo.invalid</div>
+      <h1>Быстрые команды</h1>
+    </header>
+    <p id="access" role="status" hidden>В верхней панели Cockpit включи <strong>административный доступ</strong>, затем нажми нужную кнопку.</p>
+    <section aria-label="Команды">
+      <article class="site-block">
+        <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M3 9h18M6 6.5h.3m2.7 0h.3"/></svg></div>
+        <div><div class="caption"><h2>Сайт site.example.org</h2><span id="site-state" class="badge" aria-live="polite">Проверка…</span></div>
+          <p>Выключение закрывает сайт для посетителей. Консоль и остальные службы продолжат работать.</p>
+        </div>
+        <div class="site-actions">
+          <button id="site-on" type="button" class="primary" disabled>Включить сайт</button>
+          <button id="site" type="button" title="Проверить конфигурацию и плавно перезагрузить общий Nginx">Перезагрузить сайт</button>
+          <button id="site-off" type="button" class="outline-red" disabled>Выключить сайт</button>
+        </div>
+      </article>
+      <article class="wake">
+        <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18.5h4M12 7v6m-3-3 3-3 3 3"/></svg></div>
+        <div>
+          <div class="caption"><h2>Wake-on-LAN</h2><span class="badge" id="wol-state">Проверка…</span></div>
+          <p>После выключения сервера отправьте пакет пробуждения с другого устройства в локальной сети.</p>
+        </div>
+        <button id="phone" type="button" aria-controls="profile" aria-expanded="false">Показать настройки</button>
+        <div id="profile" hidden>
+          <p>Для пробуждения по локальной сети укажите MAC своего адаптера в клиенте Wake-on-LAN.</p>
+        </div>
+      </article>
+      <article>
+        <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.3 10a9 9 0 1 1 1.4 7M3 4v6h6"/></svg></div>
+        <div><h2>Перезагрузка сервера</h2><p>Ubuntu перезапустится. Сайт и панель временно станут недоступны.</p></div>
+        <button id="reboot" type="button">Перезагрузить сервер</button>
+      </article>
+      <article class="danger">
+        <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5v9M6.5 5.3a9 9 0 1 0 11 0"/></svg></div>
+        <div><h2>Выключение сервера</h2><p>Все службы остановятся. Перед выключением сохрани способ запуска на другом устройстве.</p></div>
+        <button id="poweroff" type="button">Выключить сервер</button>
+      </article>
+    </section>
+    <div id="result" role="status" aria-live="polite" hidden></div>
+  </main>
+  <dialog id="ask" aria-labelledby="question" aria-describedby="description">
+    <h2 id="question"></h2>
+    <p id="description"></p>
+    <div class="controls">
+      <button id="cancel" type="button" autofocus>Отмена</button>
+      <button id="approve" type="button"></button>
+    </div>
+  </dialog>
+</body>
+</html>

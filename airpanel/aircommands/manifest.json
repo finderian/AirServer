@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "requires": {"cockpit": "265"},
+  "tools": {
+    "index": {
+      "label": "Быстрые команды",
+      "order": 10,
+      "keywords": [{"matches": ["сайт", "перезагрузка", "выключение", "Nginx", "site.example.org"]}]
+    }
+  }
+}
