@@ -1,0 +1,15 @@
+[Unit]
+Description=Local cross-disk backup
+After=postgresql.service aircloud-vault.service
+RequiresMountsFor=/mnt/backup
+
+[Service]
+Type=oneshot
+Nice=15
+IOSchedulingClass=idle
+Environment=GOMEMLIMIT=768MiB
+RuntimeDirectory=air-local-backup
+RuntimeDirectoryMode=0700
+ExecStartPre=/usr/bin/mountpoint -q /mnt/backup
+ExecStart=/usr/local/sbin/air-local-backup
+TimeoutStartSec=6h
